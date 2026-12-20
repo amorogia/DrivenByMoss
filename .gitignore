@@ -9,3 +9,7 @@ fileHashes.lock
 /.idea
 *.iml
 /bin/
+/.direnv/
+/result
+/result-*
+flake.nix

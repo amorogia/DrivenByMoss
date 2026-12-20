@@ -1,0 +1,60 @@
+---
+type: object
+cluster: controllers
+universe: live
+status: verified
+verified: 2026-12-20
+branch: feat/mpd32
+commit: bd60914
+entity: src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java
+title: Akai MPD32 (worked example)
+description: Minimal hard-wired Akai MPD32 controller: CC knobs/buttons/transport, pad note translation and drum-pad window scrolling, no views/modes/LEDs/displays.
+---
+
+# Akai MPD32 (worked example)
+
+The Akai MPD32 support package is the minimal hard-wired controller example: fixed CC bindings, one MIDI input with pad-note translation, no modes, no views, no displays and no color output. Mapped as **live** on branch `feat/mpd32`: its files are present and its SPI entry `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition:9` wires it through the same framework path as other controllers.
+
+## Why this shape
+
+The MPD32 sends fixed CCs on one channel and notes for its pads, with transport buttons on a different channel. Its setup therefore binds knobs/buttons directly to model parameters or trigger commands instead of using modes/views, and maps pad bank A through a key-translation table on the note input instead of creating a pad grid. Transport commands act on `ButtonEvent.DOWN` because the device does not reliably send release events. This is the low-complexity end of the framework: everything a controller needs is still represented by definition, extension definition, setup, surface and configuration.
+
+## Shape
+
+- **Registration:** SPI line 9; Bitwig extension definition constructs `MPD32ControllerDefinition` and returns `MPD32ControllerSetup` with `HostImpl`/`BitwigSetupFactory`/settings UI. `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition:9`; `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java:25-33`, `:46-49`
+- **Definition:** UUID `4716CA4E-D505-41BC-8AB6-8A5D8CB718D3`, model `MPD32`, vendor `Akai`, 1 in / 1 out; discovery name `Akai MPD32 Port 1` with Linux variants. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerDefinition.java:20-23`, `:31`, `:37-53`
+- **Configuration:** only exclude-deactivated-items globally and note-repeat on document state. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java:21`, `:38-42`
+- **Setup construction and model:** uses `TwosComplementValueChanger(128, 1)`, an all-black `ColorManager` with off/on/hi mapped to index 0, and a config; model declares full flat track list, 8 tracks, 5 sends, 8 params, 8 param pages, 16 drum pad layers. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:43`, `:46`, `:57-71`, `:84-95`
+- **Surface and input:** creates MIDI input `"MPD32 Pads"` filtered to note-off/note-on; surface uses no output, no pad grid and 800×300 logical size; pad bank A notes 48–63 map to 36–51 (offset -12). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:100-111`; `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:19`, `:57-64`, `:79-82`, `:148-158`; `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:434-442`
+- **CC layout:** setup uses MIDI channel 15 (0-based) for controls and channel 0 for transport; surface constants: 8 knobs CC 0–7, 8 buttons CC 8–15, 8 rotary knobs CC 16–23, stop/play/record CC 117/118/119, left/right CC 115/116, transport channel 0, 16 pads. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:46`; `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:22-64`
+- **Pad/drum behavior:** observers register note-repeat and cursor-device `hasDrumPads`; `updatePadMapping` toggles drum mode and scrolls/indicates drum pad bank starting at note; `scrollDrumPads` sets indication and scrolls; left/right buttons select previous/next device with Shift, otherwise shift octave or drum window. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:116-158`, `:214-239`
+- **Trigger commands:** buttons 1–7 set note-repeat rates, button 8 is SHIFT with `NopCommand`; stop toggles note repeat (Shift toggles selected device enabled); play toggles playback on `DOWN` (Shift continues from stop); record stops/toggles overdub or records a clip with Shift; octave buttons handle pad/drum/window changes. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:163-204`; `src/main/java/de/mossgrabers/controller/akai/mpd32/command/trigger/MPD32PlayCommand.java:41-61`; `src/main/java/de/mossgrabers/controller/akai/mpd32/command/trigger/MPD32StopCommand.java:15-20`, `:35-54`; `src/main/java/de/mossgrabers/controller/akai/mpd32/command/trigger/MPD32RecordCommand.java:22-28`, `:50-92`
+- **Continuous commands:** setup comment states there are no modes and everything is hard wired; knob 1 volume, knob 2 pan, knobs 3–7 sends 1–5 of selected track, knob 8 is master volume only with Shift; rotary knobs bind selected device parameter bank items 1–8. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:244-286`
+- **Startup/layout:** `startup()` is intentionally empty; layout positions controls on the simulated GUI. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:291-312`
+- **No views/modes:** setup does not override no-op `createViews`/`createModes`. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:351-363`
+
+## Connected to
+
+- **owns:** MPD32-specific identity, CC/channel mapping, pad note translation, drum-pad scrolling and command wiring.
+- **owned-by:** [controller-anatomy](controller-anatomy.md); SPI entry in the Bitwig extension list.
+- **joins:** [controller-extension](../lifecycle/controller-extension.md), [controller-setup](../lifecycle/controller-setup.md), [controller-definition](../lifecycle/controller-definition.md), [configuration](../lifecycle/configuration.md), [control-surface](../surface/control-surface.md), [hardware-io](../surface/hardware-io.md), [command](../interaction/command.md), [model](../daw/model.md), [data-tree](../daw/data-tree.md).
+- **looks-like-but-is-not:** [controller-anatomy](controller-anatomy.md) (checklist, not one controller); a view/mode-based controller (MPD32 registers none); a pad-grid surface (it uses note translation and no `IPadGrid`).
+
+## If you change this
+
+- **Hits:** editing MPD32 setup/surface/commands changes only MPD32 binding, pad mapping, drum-window scrolling, model sizes and command behavior; changing shared base classes affects MPD32 like every controller. Removing/renaming the SPI entry or extension definition changes Bitwig discovery.
+- **Does not hit:** other controller packages, Bitwig host wrapper except through calls, generic keyboard/pad-grid views or modes (not used), color/display pipelines (no visible output), or release scripting unless packaging/resources change.
+
+## Surfaces
+
+| Surface | Role |
+|---|---|
+| MPD32 hardware / Akai MIDI port | sends CCs/notes; receives no MIDI output (surface passes no output, pad grid or displays) |
+| Bitwig Studio extension loader (outside repo) | loads SPI extension and instantiates setup |
+| Bitwig project state | selected track/device/drum pad bank/parameters read/written through model |
+| Users / developers | play pads, knobs and transport; use as template for minimal controllers |
+
+## See
+
+- Source: `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java`
+- Source: `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java`
