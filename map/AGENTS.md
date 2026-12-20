@@ -40,6 +40,7 @@ Mapped: shared framework (`de.mossgrabers.framework.*`), Bitwig adapters (`de.mo
 | host services (scheduling, logging, factory) | [daw/host.md](objects/daw/host.md) | its Shape |
 | how a controller package is put together | [controllers/controller-anatomy.md](objects/controllers/controller-anatomy.md) | the file checklist |
 | a concrete minimal controller | [controllers/mpd32.md](objects/controllers/mpd32.md) | its Shape |
+| opening the Nix dev shell or building/installing locally | [processes/build-and-release.md](processes/build-and-release.md) | its Steps |
 | what a specific change touches | [effects/CONTEXT.md](effects/CONTEXT.md) | the listed cards' Hits lists |
 
 ## Colliding names (decide without opening a card)
