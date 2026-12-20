@@ -5,7 +5,7 @@ universe: live
 status: verified
 verified: 2026-12-20
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/daw/data/IItem.java
 title: Data tree and banks
 description: Item/channel/device/parameter contracts and bank windows exposing DAW collections to controllers with observers and paging.
@@ -28,7 +28,7 @@ A controller only sees a page/window of a potentially large DAW structure. Banks
 - `IBank<T>` extends `IObserverManagement` and defines page size, item count, item access, selection/selection observers, page observers, scrolling/selection navigation and skip-disabled behavior. `src/main/java/de/mossgrabers/framework/daw/data/bank/IBank.java:23`, `:30`, `:38`, `:46`, `:55`, `:63`, `:79`, `:95`, `:141-229`
 - Specialized banks: `ITrackBank` extends `IChannelBank<ITrack>`; `ISlotBank` extends `IBank<ISlot>`; `IParameterBank` extends `IBank<IParameter>`; `IDrumPadBank` extends `ILayerBank`; `ISceneBank`, `IDeviceBank`, `IMarkerBank`, `IParameterPageBank` also extend `IBank`. `src/main/java/de/mossgrabers/framework/daw/data/bank/ITrackBank.java:22`; `src/main/java/de/mossgrabers/framework/daw/data/bank/ISlotBank.java:17`; `src/main/java/de/mossgrabers/framework/daw/data/bank/IParameterBank.java:16`; `src/main/java/de/mossgrabers/framework/daw/data/bank/IDrumPadBank.java:18`; `src/main/java/de/mossgrabers/framework/daw/data/bank/ILayerBank.java:15`; `src/main/java/de/mossgrabers/framework/daw/data/bank/ISceneBank.java:15`; `src/main/java/de/mossgrabers/framework/daw/data/bank/IDeviceBank.java:15`; `src/main/java/de/mossgrabers/framework/daw/data/bank/IMarkerBank.java:15`; `src/main/java/de/mossgrabers/framework/daw/data/bank/IParameterPageBank.java:12`
 - Shared bank bases: `AbstractBank<T>` and `AbstractItemBank<T>`; Bitwig implementations include `TrackBankImpl`, `DeviceBankImpl`, `TrackImpl`, `DeviceImpl`, `SlotImpl`, `CursorTrackImpl`. `src/main/java/de/mossgrabers/framework/daw/data/bank/AbstractBank.java:24`; `src/main/java/de/mossgrabers/framework/daw/data/bank/AbstractItemBank.java:22`; `src/main/java/de/mossgrabers/bitwig/framework/daw/data/TrackImpl.java:40`; `src/main/java/de/mossgrabers/bitwig/framework/daw/data/DeviceImpl.java:19`; `src/main/java/de/mossgrabers/bitwig/framework/daw/data/SlotImpl.java:22`; `src/main/java/de/mossgrabers/bitwig/framework/daw/data/CursorTrackImpl.java:30`; `src/main/java/de/mossgrabers/bitwig/framework/daw/data/bank/TrackBankImpl.java:24`; `src/main/java/de/mossgrabers/bitwig/framework/daw/data/bank/DeviceBankImpl.java:24`
-- MPD32 uses cursor-track volume/pan/send bank items, cursor-device parameter bank and drum pad bank (scrolling/indication). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:249-273`, `:153-158`
+- MPD32 uses cursor-track volume/pan/send bank items, cursor-device parameter bank and drum pad bank (scrolling/indication). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:250-274`, `:153-158`
 
 ## Connected to
 

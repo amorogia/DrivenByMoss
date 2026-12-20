@@ -5,7 +5,7 @@ universe: live
 status: verified
 verified: 2026-12-20
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/controller/hardware/IHwSurfaceFactory.java
 title: Hardware I/O
 description: Hardware control proxies and MIDI input/output binding layer bridging framework controls to Bitwig hardware and MIDI APIs.
@@ -27,7 +27,7 @@ Framework code works with stable `IHwButton`/`IHwContinuousControl`/`IHwLight` p
 - `HwButtonImpl.bind(IMidiInput, ...)` stores binding parameters and calls `rebind()`, which delegates to `IMidiInput.bind`; `unbind` releases it, `addLight` attaches a light. `src/main/java/de/mossgrabers/bitwig/framework/hardware/HwButtonImpl.java:61-111`
 - `AbstractHwButton.handleButtonPressed` sets `ButtonEvent.DOWN`, schedules long-press checks, executes the bound command and notifies handlers; release handling updates `ButtonEvent.UP`. `src/main/java/de/mossgrabers/framework/controller/hardware/AbstractHwButton.java:78-97`, `:103-117`
 - `MidiInputImpl` wraps Bitwig `MidiIn`; constructor creates the default note input with port filters, `setMidiCallback` installs the surface callback, and `bind` creates CC/note action matchers and attaches them to the button's pressed/released actions. `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiInputImpl.java:39`, `:57-63`, `:76-79`, `:109-160`
-- `MidiDeviceImpl` implements MIDI access and creates `MidiInputImpl`/output wrappers; `AbstractControllerSetup` helpers bind commands/MIDI to controls; MPD32 uses `addButton`/`addAbsoluteKnob` with `BindType.CC`. `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiDeviceImpl.java:19`, `:53-64`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:418-487`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:251-273`
+- `MidiDeviceImpl` implements MIDI access and creates `MidiInputImpl`/output wrappers; `AbstractControllerSetup` helpers bind commands/MIDI to controls; MPD32 uses `addButton`/`addAbsoluteKnob` with `BindType.CC`. `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiDeviceImpl.java:19`, `:53-64`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:418-487`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:252-274`
 
 ## Connected to
 

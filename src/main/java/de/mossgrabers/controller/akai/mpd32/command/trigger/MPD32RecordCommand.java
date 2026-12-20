@@ -19,9 +19,10 @@ import java.util.Optional;
 
 
 /**
- * Command for the record button. It is only active in the Mix view. Without Shift it stops a
- * running recording, otherwise it toggles the clip launcher overdub. With Shift it records a new
- * clip in the selected slot of the selected track.
+ * Command for the record button. In Mix view without Shift it stops a running clip recording,
+ * otherwise it toggles the clip launcher overdub; with Shift it records a new clip in the selected
+ * slot or stops the selected recording slot. In Arrange view without Shift it toggles the
+ * arranger overdub; with Shift it toggles arranger recording.
  *
  * @author Jürgen Moßgraber
  */
@@ -51,18 +52,25 @@ public class MPD32RecordCommand extends AbstractTriggerCommand<MPD32ControlSurfa
     {
         // The transport buttons of the MPD32 do not reliably send a release event, therefore the
         // action is triggered on press
-        if (event != ButtonEvent.DOWN || !this.application.isMixerLayout ())
+        if (event != ButtonEvent.DOWN)
             return;
 
-        // If a clip is recording, stop the take instead of toggling the overdub
-        final Optional<ISlot> recordingSlot = this.findRecordingSlot ();
-        if (recordingSlot.isPresent ())
+        if (this.application.isMixerLayout ())
         {
-            recordingSlot.get ().launch (true, false);
+            // If a clip is recording, stop the take instead of toggling the overdub
+            final Optional<ISlot> recordingSlot = this.findRecordingSlot ();
+            if (recordingSlot.isPresent ())
+            {
+                recordingSlot.get ().launch (true, false);
+                return;
+            }
+
+            this.transport.toggleLauncherOverdub ();
             return;
         }
 
-        this.transport.toggleLauncherOverdub ();
+        if (this.application.isArrangeLayout ())
+            this.transport.toggleOverdub ();
     }
 
 
@@ -70,7 +78,16 @@ public class MPD32RecordCommand extends AbstractTriggerCommand<MPD32ControlSurfa
     @Override
     public void executeShifted (final ButtonEvent event)
     {
-        if (event != ButtonEvent.DOWN || !this.application.isMixerLayout ())
+        if (event != ButtonEvent.DOWN)
+            return;
+
+        if (this.application.isArrangeLayout ())
+        {
+            this.transport.startRecording ();
+            return;
+        }
+
+        if (!this.application.isMixerLayout ())
             return;
 
         final Optional<ITrack> selectedTrack = this.model.getTrackBank ().getSelectedItem ();

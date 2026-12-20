@@ -14,7 +14,7 @@ Scope covers the shared framework, Bitwig adapters, and the MPD32 controller. MP
 
 ## Verification convention
 
-`status: verified` requires a date, branch and commit plus `path:line` citations; each card records the commit it was checked against (`bd60914` for the original map; `build-and-release` re-verified at `1e856ba` on `feat/mpd32`, all dated `verified: 2026-12-20`). `stub` means frontmatter only. `stale` means source moved; re-read the cited file and fix the card. Never mark a card verified from memory.
+`status: verified` requires a date, branch and commit plus `path:line` citations; each card records the commit it was checked against (`bd60914` for the original map; `build-and-release` and the cards updated for the MPD32 record-button change re-verified at `1e856ba` on `feat/mpd32`, all dated `verified: 2026-12-20`). `stub` means frontmatter only. `stale` means source moved; re-read the cited file and fix the card. Never mark a card verified from memory.
 
 ## Name collisions
 

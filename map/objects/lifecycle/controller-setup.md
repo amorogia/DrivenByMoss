@@ -5,7 +5,7 @@ universe: live
 status: verified
 verified: 2026-12-20
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java
 title: Controller setup
 description: Per-controller composition root that builds configuration, model, surface, views/modes and commands in a fixed order.
@@ -28,7 +28,7 @@ Every controller follows the same build order because later pieces depend on ear
 - `addButton` overloads and continuous-control helpers create the hardware proxy, bind MIDI/command and register it on the surface. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:418-487`
 - `exit()` clears setting observers, shuts down surfaces, releases USB, calls `model.cleanup()`; `flush()` calls `surface.flush()` per surface inside a catch/log guard. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:162-171`, `:176-187`
 - `test()` walks all registered views and modes to exercise the surface. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:192-212`
-- MPD32 setup is a minimal example: custom constructor sets value changer, empty color manager and config; creates model/surface/observers/commands; `startup()` is intentionally empty. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:43`, `:57-71`, `:84-95`, `:100-111`, `:116-126`, `:163-204`, `:244-274`, `:291-294`, `:299-312`
+- MPD32 setup is a minimal example: custom constructor sets value changer, empty color manager and config; creates model/surface/observers/commands; `startup()` is intentionally empty. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:43`, `:57-71`, `:84-95`, `:100-111`, `:116-126`, `:163-205`, `:245-275`, `:292-295`, `:300-313`
 
 ## Connected to
 
