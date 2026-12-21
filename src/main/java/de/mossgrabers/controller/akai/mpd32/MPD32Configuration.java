@@ -10,6 +10,7 @@ import de.mossgrabers.framework.configuration.AbstractConfiguration;
 import de.mossgrabers.framework.configuration.ISettingsUI;
 import de.mossgrabers.framework.controller.valuechanger.IValueChanger;
 import de.mossgrabers.framework.daw.IHost;
+import de.mossgrabers.framework.daw.constants.Capability;
 import de.mossgrabers.framework.daw.midi.ArpeggiatorMode;
 
 
@@ -39,5 +40,9 @@ public class MPD32Configuration extends AbstractConfiguration
     {
         this.activateExcludeDeactivatedItemsSetting (globalSettings);
         this.activateNoteRepeatSetting (documentSettings);
+        // The MPD32 buttons only toggle note repeat and select its period, so pin the arpeggiator
+        // octave range to plain repetition instead of the shared extra-octave default
+        if (this.host.supports (Capability.NOTE_REPEAT_OCTAVES))
+            this.setNoteRepeatOctave (0);
     }
 }

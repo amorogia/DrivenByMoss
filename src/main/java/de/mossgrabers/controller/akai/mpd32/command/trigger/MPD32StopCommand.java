@@ -8,6 +8,8 @@ import de.mossgrabers.controller.akai.mpd32.MPD32Configuration;
 import de.mossgrabers.controller.akai.mpd32.controller.MPD32ControlSurface;
 import de.mossgrabers.framework.command.core.AbstractTriggerCommand;
 import de.mossgrabers.framework.daw.IModel;
+import de.mossgrabers.framework.daw.midi.INoteInput;
+import de.mossgrabers.framework.daw.midi.INoteRepeat;
 import de.mossgrabers.framework.utils.ButtonEvent;
 
 
@@ -39,8 +41,20 @@ public class MPD32StopCommand extends AbstractTriggerCommand<MPD32ControlSurface
         // note repeat is toggled on press
         if (event == ButtonEvent.DOWN)
         {
+            // Pin the Bitwig arpeggiator object itself to plain repetition as well as pinning the
+            // configuration setting, so engaging repeat cannot add an octave-up arpeggio note
+            INoteRepeat noteRepeat = null;
+            final INoteInput defaultNoteInput = this.surface.getMidiInput ().getDefaultNoteInput ();
+            if (defaultNoteInput != null)
+            {
+                noteRepeat = defaultNoteInput.getNoteRepeat ();
+                noteRepeat.setOctaves (0);
+            }
+
             this.surface.getConfiguration ().toggleNoteRepeatActive ();
-            this.surface.getHost ().println ("MPD32: Note Repeat " + (this.surface.getConfiguration ().isNoteRepeatActive () ? "On" : "Off"));
+            final String state = this.surface.getConfiguration ().isNoteRepeatActive () ? "On" : "Off";
+            final String detail = noteRepeat == null ? "" : " (octaves=" + noteRepeat.getOctaves () + ", mode=" + noteRepeat.getMode () + ")";
+            this.surface.getHost ().println ("MPD32: Note Repeat " + state + detail);
         }
     }
 

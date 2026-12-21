@@ -3,7 +3,7 @@ type: object
 cluster: controllers
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
 commit: 1e856ba
 entity: src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition
@@ -28,7 +28,7 @@ Checklist for a controller (MPD32 paths in parentheses):
 3. **Portable controller definition** — extends `DefaultControllerDefinition`; supplies UUID, vendor/model, port counts and OS-specific MIDI discovery pairs. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerDefinition.java:20-31`, `:37-53`
 4. **Controller setup** — extends `AbstractControllerSetup<S, C>`; creates configuration/value changer/color manager, model (`ModelSetup` + `factory.createModel`), surface (`createSurface`), observers, commands, optional views/modes, and layout. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:43`, `:57-71`, `:84-95`, `:100-111`, `:116-126`, `:163-205`, `:245-275`, `:300-313`
 5. **Control surface** — extends `AbstractControlSurface<C>` when the device needs CC/note constants, custom MIDI routing or state (MPD32 keeps pad-translation state and CC constants here). `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:19`, `:22-64`, `:79-82`, `:148-158`
-6. **Configuration** (optional) — extends `AbstractConfiguration` and overrides `init` to register settings. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java:21`, `:38-42`
+6. **Configuration** (optional) — extends `AbstractConfiguration` and overrides `init` to register settings. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java:22`, `:39-47`
 7. **Commands / views / modes** (optional) — concrete `AbstractTriggerCommand`/`TriggerCommand` classes or lambdas registered in setup; views/modes registered through `createViews`/`createModes` when the controller has grid and/or mode behavior. MPD32 has commands only. `src/main/java/de/mossgrabers/controller/akai/mpd32/command/trigger/MPD32PlayCommand.java:21`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:351-363`
 
 ## Connected to

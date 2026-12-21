@@ -3,9 +3,9 @@ type: object
 cluster: lifecycle
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/configuration/Configuration.java
 title: Configuration
 description: Per-controller settings model and observer registry exposed through Bitwig global and document settings UI.
@@ -26,7 +26,7 @@ Settings belong to one controller but are surfaced in two Bitwig scopes (global 
 - Observer registry is a map of setting ID → observers: `addSettingObserver`, `removeSettingObserver`, `clearSettingObservers`; `notifyAllObservers` runs callbacks. `src/main/java/de/mossgrabers/framework/configuration/AbstractConfiguration.java:524-545`, `:1886`
 - `AbstractControllerSetup.initConfiguration()` calls `configuration.init(globalSettings, documentSettings)` first in `init()`; `exit()` clears observers. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:143`, `:156`, `:164`, `:321-324`
 - `SettingsUIImpl` implements the settings UI over Bitwig `ControllerHost` preferences/document state and is constructed separately for each scope in the extension definition. `src/main/java/de/mossgrabers/bitwig/framework/configuration/SettingsUIImpl.java:35`; `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java:46-49`
-- MPD32 registers only exclude-deactivated-items (global) and note repeat (document). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java:21`, `:38-42`
+- MPD32 registers only exclude-deactivated-items (global) and note repeat (document), with the note-repeat octave range pinned to `0`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java:22`, `:39-47`
 
 ## Connected to
 
