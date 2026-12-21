@@ -101,7 +101,7 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
     {
         final IMidiAccess midiAccess = this.factory.createMidiAccess ();
         // The pads are used as note input, the knobs and buttons are bound via CC
-        final IMidiInput input = midiAccess.createInput ("MPD32 Pads", "8?????" /* Note off */, "9?????" /* Note on */);
+        final IMidiInput input = midiAccess.createInput ("MPD32 Pads", "8?????" /* Note off */, "9?????" /* Note on */, "A?????" /* Poly AT */, "D?????" /* Channel AT */);
 
         final MPD32ControlSurface surface = new MPD32ControlSurface (this.host, this.colorManager, this.configuration, input);
         this.surfaces.add (surface);
@@ -291,7 +291,11 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
     @Override
     public void startup ()
     {
-        // Intentionally empty
+        // Use pad pressure as the velocity of note-repeat retriggers. The pressure messages
+        // themselves are forwarded by including aftertouch in the note input filters above
+        final IMidiInput input = this.getSurface ().getMidiInput ();
+        if (input != null && input.getDefaultNoteInput () != null)
+            input.getDefaultNoteInput ().getNoteRepeat ().setUsePressure (true);
     }
 
 

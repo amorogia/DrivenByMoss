@@ -42,18 +42,20 @@ public class MPD32StopCommand extends AbstractTriggerCommand<MPD32ControlSurface
         if (event == ButtonEvent.DOWN)
         {
             // Pin the Bitwig arpeggiator object itself to plain repetition as well as pinning the
-            // configuration setting, so engaging repeat cannot add an octave-up arpeggio note
+            // configuration setting, so engaging repeat cannot add an octave-up arpeggio note.
+            // Also use pad pressure as the velocity of the retriggered notes
             INoteRepeat noteRepeat = null;
             final INoteInput defaultNoteInput = this.surface.getMidiInput ().getDefaultNoteInput ();
             if (defaultNoteInput != null)
             {
                 noteRepeat = defaultNoteInput.getNoteRepeat ();
                 noteRepeat.setOctaves (0);
+                noteRepeat.setUsePressure (true);
             }
 
             this.surface.getConfiguration ().toggleNoteRepeatActive ();
             final String state = this.surface.getConfiguration ().isNoteRepeatActive () ? "On" : "Off";
-            final String detail = noteRepeat == null ? "" : " (octaves=" + noteRepeat.getOctaves () + ", mode=" + noteRepeat.getMode () + ")";
+            final String detail = noteRepeat == null ? "" : " (octaves=" + noteRepeat.getOctaves () + ", mode=" + noteRepeat.getMode () + ", pressure=" + noteRepeat.usePressure () + ")";
             this.surface.getHost ().println ("MPD32: Note Repeat " + state + detail);
         }
     }
