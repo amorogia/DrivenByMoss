@@ -21,12 +21,12 @@ Output hardware varies widely: some controllers have text cells, some graphical 
 
 ## Shape
 
-- `IDisplay` is the base display interface; `ITextDisplay` addresses rows/columns/cells/blocks, supports `writeLine`, `flush` and `forceFlush`, and binds an `IHwTextDisplay` proxy. `src/main/java/de/mossgrabers/framework/controller/display/IDisplay.java:12`; `src/main/java/de/mossgrabers/framework/controller/display/ITextDisplay.java:15`, `:22`, `:30`, `:60`, `:71`, `:82`, `:92`, `:129`, `:137`, `:147`, `:153`, `:159`, `:167`
-- `IGraphicDisplay` extends `IDisplay` for graphical output and uses bitmap/canvas types; `IGraphicsContext` exposes drawing primitives such as `fillRectangle`. `src/main/java/de/mossgrabers/framework/controller/display/IGraphicDisplay.java:28`; `src/main/java/de/mossgrabers/framework/graphics/IGraphicsContext.java:15`, `:26`
-- `IPadGrid` extends `ILightGuide` as the abstract pad grid; `ILightGuide` controls LEDs above keys with `light(note, color)` variants. `src/main/java/de/mossgrabers/framework/controller/grid/IPadGrid.java:12`; `src/main/java/de/mossgrabers/framework/controller/grid/ILightGuide.java:12`, `:20`, `:31`
-- `ColorManager` registers key→color-index mappings and color-index→RGB colors; `getColorIndex` errors on missing keys, `registerColor` checks index range 0..127. `src/main/java/de/mossgrabers/framework/controller/color/ColorManager.java:20`, `:39-56`, `:65-83`, `:92-97`, `:107-109`
-- `ColorEx` holds RGB constants (black/white/grays/red/etc.) used across colors and graphics. `src/main/java/de/mossgrabers/framework/controller/color/ColorEx.java:12-28`
-- MPD32 has no color output: setup registers off/on/hi button states to index 0 and color 0 to black; its surface passes no output/pad grid. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:66-71`; `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:82-85`
+- `IDisplay` is the base display interface; `ITextDisplay` addresses rows/columns/cells/blocks, supports `writeLine`, `flush` and `forceFlush`, and binds an `IHwTextDisplay` proxy. `src/main/java/de/mossgrabers/framework/controller/display/IDisplay.java`; `src/main/java/de/mossgrabers/framework/controller/display/ITextDisplay.java`
+- `IGraphicDisplay` extends `IDisplay` for graphical output and uses bitmap/canvas types; `IGraphicsContext` exposes drawing primitives such as `fillRectangle`. `src/main/java/de/mossgrabers/framework/controller/display/IGraphicDisplay.java`; `src/main/java/de/mossgrabers/framework/graphics/IGraphicsContext.java`
+- `IPadGrid` extends `ILightGuide` as the abstract pad grid; `ILightGuide` controls LEDs above keys with `light(note, color)` variants. `src/main/java/de/mossgrabers/framework/controller/grid/IPadGrid.java`; `src/main/java/de/mossgrabers/framework/controller/grid/ILightGuide.java`
+- `ColorManager` registers key→color-index mappings and color-index→RGB colors; `getColorIndex` errors on missing keys, `registerColor` checks index range 0..127. `src/main/java/de/mossgrabers/framework/controller/color/ColorManager.java`
+- `ColorEx` holds RGB constants (black/white/grays/red/etc.) used across colors and graphics. `src/main/java/de/mossgrabers/framework/controller/color/ColorEx.java`
+- MPD32 has no color output: setup registers off/on/hi button states to index 0 and color 0 to black; its surface passes no output/pad grid. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java#MPD32ControllerSetup`; `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java#MPD32ControlSurface`
 
 ## Connected to
 

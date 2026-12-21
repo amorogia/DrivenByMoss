@@ -1,6 +1,6 @@
 # DrivenByMoss - System map
 
-Walkable catalog of the DrivenByMoss core framework and one worked controller (`MPD32`). Source code is the source of truth; every card cites it as `path:line`. Use this file to choose a cluster, then open one card. Do not read the whole map.
+Walkable catalog of the DrivenByMoss core framework and one worked controller (`MPD32`). Source code is the source of truth; every card cites it by file + symbol anchor (`path#Symbol`), never by line number. Use this file to choose a cluster, then open one card. Do not read the whole map.
 
 ## Scope
 

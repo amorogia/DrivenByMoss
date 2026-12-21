@@ -3,9 +3,9 @@ type: object
 cluster: interaction
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java
 title: Feature group
 description: Shared activation state machine behind views and modes, including temporary groups, previous history and sibling sync.
@@ -21,14 +21,14 @@ Views and modes differ in what they control but share the same lifecycle needs: 
 
 ## Shape
 
-- `IFeatureGroup` defines `getName`, `onActivate`, `onDeactivate`, button color lookup and control-surface update hooks. `src/main/java/de/mossgrabers/framework/featuregroup/IFeatureGroup.java:16`, `:23`, `:29`, `:35`
-- `AbstractFeatureGroup<S, C>` provides the shared base for concrete views and modes. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractFeatureGroup.java:25`
-- `FeatureGroupManager<E, F>` stores `featureGroups`, active/default/previous/temporary IDs, connected managers and listeners; `ViewManager` and `ModeManager` are the two concrete subclasses. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java:24`; `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java:18`; `src/main/java/de/mossgrabers/framework/featuregroup/ModeManager.java:15`
-- `register` and `get` manage instances by enum ID; `setActive` deactivates the old group, updates `previousID`/`activeID`, calls `onActivate`, optionally syncs sibling managers, and notifies observers. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java:54`, `:66`, `:105-142`
-- `setTemporary` overlays a temporary group without changing `activeID`; `restore` (used by previous/history) returns to the previous active group. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java:151-189`, `:303`, `:326-373`
-- `getActive` returns temporary if set, otherwise active; `getActiveIDIgnoreTemporary` exposes the underlying active ID. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java:246-261`
-- `ViewManager` deactivates a view on registration and tracks preferred views per track; `ModeManager` adds no extra policy. `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java:18-20`, `:34-40`
-- Managers notify connected listeners when active state changes. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java:382`, `:393`, `:405-407`
+- `IFeatureGroup` defines `getName`, `onActivate`, `onDeactivate`, button color lookup and control-surface update hooks. `src/main/java/de/mossgrabers/framework/featuregroup/IFeatureGroup.java`
+- `AbstractFeatureGroup<S, C>` provides the shared base for concrete views and modes. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractFeatureGroup.java`
+- `FeatureGroupManager<E, F>` stores `featureGroups`, active/default/previous/temporary IDs, connected managers and listeners; `ViewManager` and `ModeManager` are the two concrete subclasses. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java`; `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java`; `src/main/java/de/mossgrabers/framework/featuregroup/ModeManager.java`
+- `register` and `get` manage instances by enum ID; `setActive` deactivates the old group, updates `previousID`/`activeID`, calls `onActivate`, optionally syncs sibling managers, and notifies observers. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#register`; `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#get`; `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#setActive`
+- `setTemporary` overlays a temporary group without changing `activeID`; `restore` (used by previous/history) returns to the previous active group. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#setTemporary`; `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#restore`
+- `getActive` returns temporary if set, otherwise active; `getActiveIDIgnoreTemporary` exposes the underlying active ID. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#getActive`; `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java#getActiveIDIgnoreTemporary`
+- `ViewManager` deactivates a view on registration and tracks preferred views per track; `ModeManager` adds no extra policy. `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java#register`
+- Managers notify connected listeners when active state changes. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java`
 
 ## Connected to
 

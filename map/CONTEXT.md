@@ -1,6 +1,6 @@
 # DrivenByMoss map - how to walk
 
-Start at [AGENTS.md](AGENTS.md). Pick one cluster from its routing table, open the cluster `_index.md` only if you need to choose among cards, then open one card. Cards cite Java source as `path:line`; verify there before editing.
+Start at [AGENTS.md](AGENTS.md). Pick one cluster from its routing table, open the cluster `_index.md` only if you need to choose among cards, then open one card. Cards cite Java source by file + symbol anchor (`path#Symbol`), never by line number; verify there before editing.
 
 ## Universes
 
@@ -10,11 +10,11 @@ Start at [AGENTS.md](AGENTS.md). Pick one cluster from its routing table, open t
 | **leftover** | Still present but no longer the main path. None marked in the current mapped scope. |
 | **ghost** | Named or filed but not wired. None marked in the current mapped scope. |
 
-Scope covers the shared framework, Bitwig adapters, and the MPD32 controller. MPD32 is marked **live**: branch `feat/mpd32` carries its files, its extension definition is registered in the SPI at `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition:9`, and its setup builds in the same framework path as other controllers.
+Scope covers the shared framework, Bitwig adapters, and the MPD32 controller. MPD32 is marked **live**: branch `feat/mpd32` carries its files, its extension definition is registered in the SPI at `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition`, and its setup builds in the same framework path as other controllers.
 
 ## Verification convention
 
-`status: verified` requires a date, branch and commit plus `path:line` citations; each card records the commit it was checked against (`bd60914` for the original map; `build-and-release` and the cards updated for the MPD32 record-button change re-verified at `1e856ba` on `feat/mpd32`, all dated `verified: 2026-12-20`; the MPD32 note-repeat octave-range/pressure and fader drum-rack fix cards re-verified at `1e856ba` on `feat/mpd32`, dated `verified: 2026-12-21`). `stub` means frontmatter only. `stale` means source moved; re-read the cited file and fix the card. Never mark a card verified from memory.
+`status: verified` requires a date, branch and commit plus file + symbol citations (`path#Symbol`, never line numbers); each card records the commit it was checked against (`bd60914` for the original map; `build-and-release` and the cards updated for the MPD32 record-button change re-verified at `1e856ba` on `feat/mpd32`, all dated `verified: 2026-12-20`; the MPD32 note-repeat octave-range/pressure and fader drum-rack fix cards re-verified at `1e856ba` on `feat/mpd32`, dated `verified: 2026-12-21`). `stub` means frontmatter only. `stale` means source moved; re-read the cited file and fix the card. Never mark a card verified from memory.
 
 ## Name collisions
 

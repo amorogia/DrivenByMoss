@@ -1,9 +1,9 @@
 ---
 type: process
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 title: Register and start extension
 description: Bitwig discovers an SPI extension definition, constructs its setup, and drives init, delayed startup, flush and exit.
 consumes: [../objects/lifecycle/controller-extension.md, ../objects/lifecycle/controller-definition.md]
@@ -24,13 +24,13 @@ The SPI requires a no-arg definition class, but a running controller needs servi
 
 ## Steps
 
-1. Bitwig reads `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition` and loads the listed definition classes (55 entries; MPD32 at line 9). `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition:1-55`, `:9`
-2. The definition exposes identity/ports/discovery through its portable `IControllerDefinition`; Bitwig queries discovery names and optional USB matchers. `src/main/java/de/mossgrabers/bitwig/framework/extension/AbstractControllerExtensionDefinition.java:59-136`, `:141-174`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerDefinition.java:37-53`
-3. `createInstance(ControllerHost)` asks the subclass for `getControllerSetup(host)` and constructs a `GenericControllerExtension`. MPD32's `getControllerSetup` builds `MPD32ControllerSetup` with `HostImpl`, `BitwigSetupFactory`, and global/document `SettingsUIImpl`. `src/main/java/de/mossgrabers/bitwig/framework/extension/AbstractControllerExtensionDefinition.java:179-191`; `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java:46-49`
-4. `GenericControllerExtension.init()` calls `setup.init()` synchronously, then schedules `setup.startup()` after 1000 ms. `src/main/java/de/mossgrabers/bitwig/framework/extension/GenericControllerExtension.java:40-55`
-5. `AbstractControllerSetup.init()` builds configuration → scales → model → surface → modes → observers → views → trigger commands → continuous commands → layout → `ensureClip` → `notifyAllObservers`. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:141-157`
-6. On deactivation, `GenericControllerExtension.exit()` calls `setup.exit()`, which clears setting observers, shuts down surfaces, releases USB devices and calls `model.cleanup()`. `src/main/java/de/mossgrabers/bitwig/framework/extension/GenericControllerExtension.java:60-63`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:162-171`
-7. Each extension cycle, `GenericControllerExtension.flush()` calls `setup.flush()`, which calls each surface's `flush()` inside a catch/log guard. `src/main/java/de/mossgrabers/bitwig/framework/extension/GenericControllerExtension.java:68-71`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:176-187`
+1. Bitwig reads `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition` and loads the listed definition classes (one entry per extension, MPD32 included). `src/main/resources/META-INF/services/com.bitwig.extension.ExtensionDefinition`
+2. The definition exposes identity/ports/discovery through its portable `IControllerDefinition`; Bitwig queries discovery names and optional USB matchers. `src/main/java/de/mossgrabers/bitwig/framework/extension/AbstractControllerExtensionDefinition.java#listHardwareDevices`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerDefinition.java`
+3. `createInstance(ControllerHost)` asks the subclass for `getControllerSetup(host)` and constructs a `GenericControllerExtension`. MPD32's `getControllerSetup` builds `MPD32ControllerSetup` with `HostImpl`, `BitwigSetupFactory`, and global/document `SettingsUIImpl`. `src/main/java/de/mossgrabers/bitwig/framework/extension/AbstractControllerExtensionDefinition.java#createInstance`; `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java#getControllerSetup`
+4. `GenericControllerExtension.init()` calls `setup.init()` synchronously, then schedules `setup.startup()` after 1000 ms. `src/main/java/de/mossgrabers/bitwig/framework/extension/GenericControllerExtension.java#init`
+5. `AbstractControllerSetup.init()` builds configuration → scales → model → surface → modes → observers → views → trigger commands → continuous commands → layout → `ensureClip` → `notifyAllObservers`. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#init`
+6. On deactivation, `GenericControllerExtension.exit()` calls `setup.exit()`, which clears setting observers, shuts down surfaces, releases USB devices and calls `model.cleanup()`. `src/main/java/de/mossgrabers/bitwig/framework/extension/GenericControllerExtension.java#exit`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#exit`
+7. Each extension cycle, `GenericControllerExtension.flush()` calls `setup.flush()`, which calls each surface's `flush()` inside a catch/log guard. `src/main/java/de/mossgrabers/bitwig/framework/extension/GenericControllerExtension.java#flush`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#flush`
 
 ## If you change this
 

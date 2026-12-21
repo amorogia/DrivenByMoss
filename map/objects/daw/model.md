@@ -21,14 +21,14 @@ Controller logic must be independent of Bitwig's API and work against stable int
 
 ## Shape
 
-- `IModel` exposes host/value changer/color manager/scales, project, arranger, mixer, transport, groove, cursor track/device/layer, master track, track/effect banks, browser, application, scenes, slots, note clips and clip helpers. `src/main/java/de/mossgrabers/framework/daw/IModel.java:35`, `:42`, `:50`, `:58`, `:66`, `:82`, `:90`, `:98`, `:106`, `:114`, `:122`, `:130`, `:154`, `:202`, `:226`, `:242`, `:250`, `:258`, `:266`, `:290`, `:319`, `:354`, `:384`
-- `AbstractModel` stores those fields and supplies accessors; constructor takes `ModelSetup`, `DataSetup`, `Scales`. `src/main/java/de/mossgrabers/framework/daw/AbstractModel.java:40`, `:80-87`, `:108-204`, `:248-296`, `:373`
-- `ModelImpl` extends `AbstractModel`, reads `numParamPages`/`numParams`, then creates application/arranger/project/transport/mixer/groove from `ControllerHost` plus track banks and cursors sized from `ModelSetup`. `src/main/java/de/mossgrabers/bitwig/framework/daw/ModelImpl.java:64`, `:87-139`
-- `ensureClip()` creates the default cursor clip; `cleanup()` is currently empty. `src/main/java/de/mossgrabers/bitwig/framework/daw/ModelImpl.java:338-349`
-- `ModelSetup` defaults: 8 tracks, 8 scenes, 8 sends, 8 devices in bank, 8 parameter pages, 8 params, 16 drum pad layers, flat track list, plus flags for extra devices/columns. `src/main/java/de/mossgrabers/framework/daw/ModelSetup.java:18`, `:20-47`
-- `DataSetup` carries `IHost`, `IValueChanger`, `ColorManager`, `ITransport` and related accessors. `src/main/java/de/mossgrabers/framework/daw/DataSetup.java:16`, `:32`, `:45`, `:56`, `:67`, `:78-89`
-- `ISetupFactory` declares model and MIDI access creation; `BitwigSetupFactory.createModel` constructs `DataSetup(new HostImpl(host), ...)` and `ModelImpl`, while `createMidiAccess` returns `MidiDeviceImpl`. `src/main/java/de/mossgrabers/framework/controller/ISetupFactory.java:24`, `:36`, `:44`; `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java:32`, `:52-56`, `:61-64`
-- MPD32 declares a flat full track list with 8 tracks, 5 sends, 8 params, 8 param pages and 16 drum pad layers, then calls `factory.createModel`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:87-98`
+- `IModel` exposes host/value changer/color manager/scales, project, arranger, mixer, transport, groove, cursor track/device/layer, master track, track/effect banks, browser, application, scenes, slots, note clips and clip helpers. `src/main/java/de/mossgrabers/framework/daw/IModel.java`
+- `AbstractModel` stores those fields and supplies accessors; constructor takes `ModelSetup`, `DataSetup`, `Scales`. `src/main/java/de/mossgrabers/framework/daw/AbstractModel.java`
+- `ModelImpl` extends `AbstractModel`, reads `numParamPages`/`numParams`, then creates application/arranger/project/transport/mixer/groove from `ControllerHost` plus track banks and cursors sized from `ModelSetup`. `src/main/java/de/mossgrabers/bitwig/framework/daw/ModelImpl.java`
+- `ensureClip()` creates the default cursor clip; `cleanup()` is currently empty. `src/main/java/de/mossgrabers/bitwig/framework/daw/ModelImpl.java#ensureClip`
+- `ModelSetup` defaults: 8 tracks, 8 scenes, 8 sends, 8 devices in bank, 8 parameter pages, 8 params, 16 drum pad layers, flat track list, plus flags for extra devices/columns. `src/main/java/de/mossgrabers/framework/daw/ModelSetup.java`
+- `DataSetup` carries `IHost`, `IValueChanger`, `ColorManager`, `ITransport` and related accessors. `src/main/java/de/mossgrabers/framework/daw/DataSetup.java`
+- `ISetupFactory` declares model and MIDI access creation; `BitwigSetupFactory.createModel` constructs `DataSetup(new HostImpl(host), ...)` and `ModelImpl`, while `createMidiAccess` returns `MidiDeviceImpl`. `src/main/java/de/mossgrabers/framework/controller/ISetupFactory.java`; `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java#createModel`
+- MPD32 declares a flat full track list with 8 tracks, 5 sends, 8 params, 8 param pages and 16 drum pad layers, then calls `factory.createModel`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java#createModel`
 
 ## Connected to
 

@@ -21,12 +21,12 @@ Only pad/grid-based controllers need view behavior, and each view maps notes/but
 
 ## Shape
 
-- `IView` is the feature-group contract for views; `Views` is the closed enum of view IDs. `src/main/java/de/mossgrabers/framework/featuregroup/IView.java:19`; `src/main/java/de/mossgrabers/framework/view/Views.java:20`
-- `AbstractView<S, C>` extends `AbstractFeatureGroup` and implements `IView`; constructor obtains `Scales` and builds a `KeyManager` with the surface pad grid. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java:31`, `:49-55`
-- `onActivate()` updates the note mapping; `updateControlSurface()` refreshes controls; `drawGrid()` redraws pads. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java:60-63`, `:84-92`
-- Views are registered through `ViewManager.register`, which deactivates them initially; selection/activation is governed by [feature-group](feature-group.md). `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java:34-40`
-- Surface dispatch: grid notes go to the active view's `onGridNote`/`onGridNoteLongPress`; update calls active view's `updateControlSurface` and `drawGrid`. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:1104-1113`, `:1119-1124`, `:1130-1135`
-- MPD32 registers no views: it does not override `createViews`, so the base no-op applies and pad note mappings are handled by key translation instead. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:360-363`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:103-115`
+- `IView` is the feature-group contract for views; `Views` is the closed enum of view IDs. `src/main/java/de/mossgrabers/framework/featuregroup/IView.java`; `src/main/java/de/mossgrabers/framework/view/Views.java`
+- `AbstractView<S, C>` extends `AbstractFeatureGroup` and implements `IView`; constructor obtains `Scales` and builds a `KeyManager` with the surface pad grid. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java#AbstractView`
+- `onActivate()` updates the note mapping; `updateControlSurface()` refreshes controls; `drawGrid()` redraws pads. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java#onActivate`; `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java#updateControlSurface`; `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java#drawGrid`
+- Views are registered through `ViewManager.register`, which deactivates them initially; selection/activation is governed by [feature-group](feature-group.md). `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java#register`
+- Surface dispatch: grid notes go to the active view's `onGridNote`/`onGridNoteLongPress`; update calls active view's `updateControlSurface` and `drawGrid`. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java#handleNoteOn`
+- MPD32 registers no views: it does not override `createViews`, so the base no-op applies and pad note mappings are handled by key translation instead. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#createViews`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java#createSurface`
 
 ## Connected to
 

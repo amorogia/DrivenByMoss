@@ -21,11 +21,11 @@ A controller can expose the same physical knobs/faders for different targets (tr
 
 ## Shape
 
-- `IMode` is the feature-group contract for modes; `Modes` is the closed enum of mode IDs. `src/main/java/de/mossgrabers/framework/featuregroup/IMode.java:21`; `src/main/java/de/mossgrabers/framework/mode/Modes.java:18`
-- `AbstractMode<S, C>` extends `AbstractFeatureGroup` and implements `IMode`; `onActivate` and `onDeactivate` are the mode lifecycle hooks. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractMode.java:22`, `:56-59`, `:64-67`
-- `ModeManager` extends `FeatureGroupManager<Modes, IMode>` with no extra policy; activation rules come from [feature-group](feature-group.md). `src/main/java/de/mossgrabers/framework/featuregroup/ModeManager.java:15`
-- Controllers register modes by overriding `AbstractControllerSetup.createModes` (base is a no-op). `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:147`, `:351-354`
-- MPD32 has no modes: its setup does not override `createModes` and its commands are hard-wired ("There are no modes, therefore everything is hard wired"). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:253-274`
+- `IMode` is the feature-group contract for modes; `Modes` is the closed enum of mode IDs. `src/main/java/de/mossgrabers/framework/featuregroup/IMode.java`; `src/main/java/de/mossgrabers/framework/mode/Modes.java`
+- `AbstractMode<S, C>` extends `AbstractFeatureGroup` and implements `IMode`; `onActivate` and `onDeactivate` are the mode lifecycle hooks. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractMode.java#onActivate`; `src/main/java/de/mossgrabers/framework/featuregroup/AbstractMode.java#onDeactivate`
+- `ModeManager` extends `FeatureGroupManager<Modes, IMode>` with no extra policy; activation rules come from [feature-group](feature-group.md). `src/main/java/de/mossgrabers/framework/featuregroup/ModeManager.java`
+- Controllers register modes by overriding `AbstractControllerSetup.createModes` (base is a no-op). `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#createModes`
+- MPD32 has no modes: its setup does not override `createModes` and its commands are hard-wired ("There are no modes, therefore everything is hard wired"). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java#registerContinuousCommands`
 
 ## Connected to
 

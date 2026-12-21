@@ -26,7 +26,7 @@ commit: bd60914               # required when status: verified
 ---
 ```
 
-Required body sections: one-sentence summary; `## Why this shape`; `## Shape` (with `path:line` citations); `## Connected to` (`owns`, `owned-by`, `joins`, `looks-like-but-is-not`); `## If you change this` (`Hits`, `Does not hit`); `## Surfaces`; `## See` (source path).
+Required body sections: one-sentence summary; `## Why this shape`; `## Shape` (with file + symbol citations, never line numbers); `## Connected to` (`owns`, `owned-by`, `joins`, `looks-like-but-is-not`); `## If you change this` (`Hits`, `Does not hit`); `## Surfaces`; `## See` (source path).
 
 ## Process frontmatter
 
@@ -44,7 +44,7 @@ produces: [../objects/cluster/card.md]
 ---
 ```
 
-`consumes` and `produces` are links to object cards, not arbitrary files. Required body: one-sentence movement; `## Input → Movement → Output`; `## Why this shape`; numbered `## Steps` with `path:line` citations; `## If you change this` (`Hits` / `Does not hit`); `## Surfaces`; `## See`.
+`consumes` and `produces` are links to object cards, not arbitrary files. Required body: one-sentence movement; `## Input → Movement → Output`; `## Why this shape`; numbered `## Steps` with file + symbol citations (never line numbers); `## If you change this` (`Hits` / `Does not hit`); `## Surfaces`; `## See`.
 
 ## Naming and generated files
 

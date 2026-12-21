@@ -3,9 +3,9 @@ type: object
 cluster: daw
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/daw/IHost.java
 title: Host
 description: Framework host-service interface and Bitwig HostImpl wrapper for scheduling, logging, capabilities, surfaces, OSC/USB and graphics.
@@ -21,11 +21,11 @@ Controllers need host capabilities that either exist in Bitwig or may vary by DA
 
 ## Shape
 
-- `IHost` exposes name/version, capability and note-attribute support, restart, `scheduleTask`, `error`/`println`, notifications, surface factory creation, OSC connections, bitmap creation and `releaseUsbDevices`. `src/main/java/de/mossgrabers/framework/daw/IHost.java:28`, `:35`, `:43`, `:52`, `:61`, `:67`, `:76`, `:84`, `:93`, `:101`, `:119`, `:129`, `:176`, `:201`
-- `HostImpl` implements `IHost` over a `ControllerHost`; static capability set advertises note-repeat, quantization, cue volume, slot chains, drum device, crossfader, device layers, pinning, parameter pages, effect bank, browser preview and MPE pitch range. `src/main/java/de/mossgrabers/bitwig/framework/daw/HostImpl.java:58`, `:66-91`
-- Constructor stores `ControllerHost` and reads device metadata files. `src/main/java/de/mossgrabers/bitwig/framework/daw/HostImpl.java:102-107`
-- Service implementations delegate to Bitwig: name/version, support checks, restart, scheduling, errors/logging, OSC client/server, bitmap creation, USB release, surface factory creation and `getControllerHost`. `src/main/java/de/mossgrabers/bitwig/framework/daw/HostImpl.java:112`, `:120`, `:142`, `:150`, `:159`, `:167`, `:175-196`, `:204-240`, `:248-300`, `:311`
-- MPD32 extension definition creates a `HostImpl` for setup plus a `BitwigSetupFactory` over the same `ControllerHost`; `BitwigSetupFactory.createModel` creates another `HostImpl` for `DataSetup`. `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java:46-49`; `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java:52-56`
+- `IHost` exposes name/version, capability and note-attribute support, restart, `scheduleTask`, `error`/`println`, notifications, surface factory creation, OSC connections, bitmap creation and `releaseUsbDevices`. `src/main/java/de/mossgrabers/framework/daw/IHost.java`
+- `HostImpl` implements `IHost` over a `ControllerHost`; static capability set advertises note-repeat, quantization, cue volume, slot chains, drum device, crossfader, device layers, pinning, parameter pages, effect bank, browser preview and MPE pitch range. `src/main/java/de/mossgrabers/bitwig/framework/daw/HostImpl.java#CAPABILITIES`
+- Constructor stores `ControllerHost` and reads device metadata files. `src/main/java/de/mossgrabers/bitwig/framework/daw/HostImpl.java#HostImpl`
+- Service implementations delegate to Bitwig: name/version, support checks, restart, scheduling, errors/logging, OSC client/server, bitmap creation, USB release, surface factory creation and `getControllerHost`. `src/main/java/de/mossgrabers/bitwig/framework/daw/HostImpl.java`
+- MPD32 extension definition creates a `HostImpl` for setup plus a `BitwigSetupFactory` over the same `ControllerHost`; `BitwigSetupFactory.createModel` creates another `HostImpl` for `DataSetup`. `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java#getControllerSetup`; `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java#createModel`
 
 ## Connected to
 

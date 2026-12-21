@@ -21,12 +21,12 @@ Settings belong to one controller but are surfaced in two Bitwig scopes (global 
 
 ## Shape
 
-- `Configuration` contract includes `init(globalSettings, documentSettings)`, setting observer add/remove/notify/clear, and typed getters for hundreds of per-controller options. `src/main/java/de/mossgrabers/framework/configuration/Configuration.java:23`, `:31`, `:40`, `:46`, `:52`, `:302`
-- `AbstractConfiguration` constructor takes `IHost`, `IValueChanger` and arpeggiator modes; stores them and initializes `Views`. `src/main/java/de/mossgrabers/framework/configuration/AbstractConfiguration.java:42`, `:508-519`
-- Observer registry is a map of setting ID → observers: `addSettingObserver`, `removeSettingObserver`, `clearSettingObservers`; `notifyAllObservers` runs callbacks. `src/main/java/de/mossgrabers/framework/configuration/AbstractConfiguration.java:524-545`, `:1886`
-- `AbstractControllerSetup.initConfiguration()` calls `configuration.init(globalSettings, documentSettings)` first in `init()`; `exit()` clears observers. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:143`, `:156`, `:164`, `:321-324`
-- `SettingsUIImpl` implements the settings UI over Bitwig `ControllerHost` preferences/document state and is constructed separately for each scope in the extension definition. `src/main/java/de/mossgrabers/bitwig/framework/configuration/SettingsUIImpl.java:35`; `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java:46-49`
-- MPD32 registers only exclude-deactivated-items (global) and note repeat (document), with the note-repeat octave range pinned to `0`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java:22`, `:39-47`
+- `Configuration` contract includes `init(globalSettings, documentSettings)`, setting observer add/remove/notify/clear, and typed getters for hundreds of per-controller options. `src/main/java/de/mossgrabers/framework/configuration/Configuration.java`
+- `AbstractConfiguration` constructor takes `IHost`, `IValueChanger` and arpeggiator modes; stores them and initializes `Views`. `src/main/java/de/mossgrabers/framework/configuration/AbstractConfiguration.java#AbstractConfiguration`
+- Observer registry is a map of setting ID → observers: `addSettingObserver`, `removeSettingObserver`, `clearSettingObservers`; `notifyAllObservers` runs callbacks. `src/main/java/de/mossgrabers/framework/configuration/AbstractConfiguration.java#addSettingObserver`; `src/main/java/de/mossgrabers/framework/configuration/AbstractConfiguration.java#notifyAllObservers`
+- `AbstractControllerSetup.initConfiguration()` calls `configuration.init(globalSettings, documentSettings)` first in `init()`; `exit()` clears observers. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#initConfiguration`; `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java#exit`
+- `SettingsUIImpl` implements the settings UI over Bitwig `ControllerHost` preferences/document state and is constructed separately for each scope in the extension definition. `src/main/java/de/mossgrabers/bitwig/framework/configuration/SettingsUIImpl.java`; `src/main/java/de/mossgrabers/bitwig/controller/akai/mpd32/MPD32ControllerExtensionDefinition.java#getControllerSetup`
+- MPD32 registers only exclude-deactivated-items (global) and note repeat (document), with the note-repeat octave range pinned to `0`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32Configuration.java#init`
 
 ## Connected to
 
