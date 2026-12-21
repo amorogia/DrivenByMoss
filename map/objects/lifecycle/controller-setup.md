@@ -3,7 +3,7 @@ type: object
 cluster: lifecycle
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
 commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java
@@ -28,7 +28,7 @@ Every controller follows the same build order because later pieces depend on ear
 - `addButton` overloads and continuous-control helpers create the hardware proxy, bind MIDI/command and register it on the surface. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:418-487`
 - `exit()` clears setting observers, shuts down surfaces, releases USB, calls `model.cleanup()`; `flush()` calls `surface.flush()` per surface inside a catch/log guard. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:162-171`, `:176-187`
 - `test()` walks all registered views and modes to exercise the surface. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:192-212`
-- MPD32 setup is a minimal example: custom constructor sets value changer, empty color manager and config; creates model/surface/observers/commands; `startup()` enables note-repeat pressure-to-velocity. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:43`, `:57-71`, `:84-95`, `:100-111`, `:116-126`, `:163-205`, `:245-275`, `:292-299`, `:304-317`
+- MPD32 setup is a minimal example: custom constructor sets value changer, empty color manager and config; creates model/surface/observers/commands; `startup()` enables note-repeat pressure-to-velocity. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:46`, `:60-74`, `:87-98`, `:103-115`, `:120-134`, `:171-213`, `:253-284`, `:344-351`, `:356-369`
 
 ## Connected to
 

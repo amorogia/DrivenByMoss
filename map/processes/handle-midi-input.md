@@ -1,9 +1,9 @@
 ---
 type: process
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 title: Handle MIDI input
 description: MIDI messages from a bound controller input reach Bitwig actions, bound commands or the active view, then trigger a flush.
 consumes: [../objects/surface/hardware-io.md, ../objects/surface/control-surface.md]
@@ -24,13 +24,13 @@ Most MIDI controls are bound through Bitwig's hardware action matchers instead o
 
 ## Steps
 
-1. Setup creates MIDI access via `ISetupFactory.createMidiAccess()` → `MidiDeviceImpl`; `createInput(name, filters)` → `MidiInputImpl` and optionally creates a default note input from the names/filters. MPD32 creates `"MPD32 Pads"` with note-off/note-on filters. `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java:61-64`; `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiDeviceImpl.java:53-64`; `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiInputImpl.java:57-63`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:100-104`
+1. Setup creates MIDI access via `ISetupFactory.createMidiAccess()` → `MidiDeviceImpl`; `createInput(name, filters)` → `MidiInputImpl` and optionally creates a default note input from the names/filters. MPD32 creates `"MPD32 Pads"` with note-off/note-on/aftertouch filters. `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java:61-64`; `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiDeviceImpl.java:53-64`; `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiInputImpl.java:57-63`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:103-107`
 2. The surface constructor registers `this::handleMidi` as the input's MIDI callback; `MidiInputImpl.setMidiCallback` installs it on Bitwig's `MidiIn`. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:174-175`; `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiInputImpl.java:76-79`
 3. Controls bind through setup helpers (`addButton`, `addAbsoluteKnob`) to a command and/or MIDI input. `HwButtonImpl.bind(TriggerCommand)` attaches Bitwig actions for press/release; MIDI binding delegates through `rebind()` to `IMidiInput.bind`. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:418-487`; `src/main/java/de/mossgrabers/bitwig/framework/hardware/HwButtonImpl.java:49-101`
 4. `MidiInputImpl.bind` creates CC absolute/action matchers or note velocity/off matchers and sets them on the Bitwig `HardwareButton` pressed/released actions. `src/main/java/de/mossgrabers/bitwig/framework/midi/MidiInputImpl.java:109-160`; `src/main/java/de/mossgrabers/framework/controller/hardware/AbstractHwInputControl.java:16`, `:37-40`
 5. A bound button action invokes `AbstractHwButton.handleButtonPressed`, which sets `ButtonEvent.DOWN`, schedules long-press state checks, executes the command with `ButtonEvent.DOWN`, and notifies handlers; release sets `ButtonEvent.UP` and executes release behavior. `src/main/java/de/mossgrabers/framework/controller/hardware/AbstractHwButton.java:78-117`
 6. Raw messages reaching `AbstractControlSurface.handleMidi` are switched by status nibble: note off/on, poly/channel aftertouch, CC, program change, pitchbend. Notes/CC/pitchbend are normally handled by the bind framework (base methods no-op/log); aftertouch routes to the active view. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:859-898`, `:908-924`, `:933-979`
-7. Grid notes are routed to the active view (`onGridNote` / `onGridNoteLongPress`); for MPD32 pads there is no grid view, and `updatePadNoteMapping` calls `setKeyTranslationTable`, which updates the default note input's translation table so mapped notes reach the DAW. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:1104-1113`, `:434-442`; `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:148-158`
+7. Grid notes are routed to the active view (`onGridNote` / `onGridNoteLongPress`); for MPD32 pads there is no grid view, and `updatePadNoteMapping` calls `setKeyTranslationTable`, which updates the default note input's translation table so mapped notes reach the DAW. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:1104-1113`, `:434-442`; `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:151-161`
 8. Model mutations/state updates schedule a surface refresh: `flush()` increments an update counter and schedules `flushHandler` after 1 ms; `flushHardware()` flushes text displays, surface factory and continuous controls. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:738-745`, `:1141-1146`
 
 ## If you change this

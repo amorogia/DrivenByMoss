@@ -4,6 +4,8 @@
 
 package de.mossgrabers.controller.akai.mpd32.controller;
 
+import java.util.function.IntConsumer;
+
 import de.mossgrabers.controller.akai.mpd32.MPD32Configuration;
 import de.mossgrabers.framework.controller.AbstractControlSurface;
 import de.mossgrabers.framework.controller.color.ColorManager;
@@ -66,6 +68,7 @@ public class MPD32ControlSurface extends AbstractControlSurface<MPD32Configurati
     private int               padOctaveOffset;
     private int               drumOffset = PAD_BANK_A_FIRST_NOTE + PAD_BANK_A_NOTE_OFFSET;
     private boolean           drumMode;
+    private IntConsumer       noteOnHandler;
 
 
     /**
@@ -155,5 +158,44 @@ public class MPD32ControlSurface extends AbstractControlSurface<MPD32Configurati
             keyTranslationTable[i] = isPadBankA ? i + translation : i;
         }
         this.setKeyTranslationTable (keyTranslationTable);
+    }
+
+
+    /**
+     * Set the handler invoked with the translated note number when a pad is triggered.
+     *
+     * @param handler The handler, may be null to disable
+     */
+    public void setNoteOnHandler (final IntConsumer handler)
+    {
+        this.noteOnHandler = handler;
+    }
+
+
+    /**
+     * Translate a raw pad note through the current pad mapping.
+     *
+     * @param note The raw note number
+     * @return The translated note number
+     */
+    public int translateNote (final int note)
+    {
+        final boolean isPadBankA = note >= PAD_BANK_A_FIRST_NOTE && note < PAD_BANK_A_FIRST_NOTE + NUM_PADS;
+        if (!isPadBankA)
+            return note;
+
+        final int translation = this.drumMode ? this.drumOffset - PAD_BANK_A_FIRST_NOTE : PAD_BANK_A_NOTE_OFFSET + this.padOctaveOffset * 12;
+        return note + translation;
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    protected void handleNoteOn (final int data1, final int data2)
+    {
+        super.handleNoteOn (data1, data2);
+
+        if (data2 > 0 && this.noteOnHandler != null)
+            this.noteOnHandler.accept (this.translateNote (data1));
     }
 }

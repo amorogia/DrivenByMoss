@@ -3,9 +3,9 @@ type: object
 cluster: surface
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java
 title: Control surface
 description: Runtime hub for one hardware surface: managers, MIDI input dispatch, control registries, displays/pads and scheduled flush.
@@ -28,7 +28,7 @@ Controllers differ in hardware but every surface needs the same runtime plumbing
 - `handleMidi` decodes status/channel and dispatches note off/on, poly/channel aftertouch, CC, program change and pitchbend; CC/note/pitchbend are handled by bound proxies unless overridden, aftertouch goes to active view. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:859-898`, `:908-924`, `:933-979`
 - Grid notes reach the active view's `onGridNote`/`onGridNoteLongPress`; refresh calls active view's `updateControlSurface` and `drawGrid`. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:1104-1113`, `:1119-1124`, `:1130-1135`
 - `flush()` increments a counter and schedules `flushHandler` after 1 ms; `flushHardware()` flushes text displays, surface factory and continuous controls; `shutdown()` cleans up controls. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:738-745`, `:829`, `:1141-1146`
-- MPD32 surface uses no output, no pad grid and an 800×300 logical size; it translates pad notes into a key table rather than using `IPadGrid`. `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:19`, `:79-82`, `:148-158`
+- MPD32 surface uses no output, no pad grid and an 800×300 logical size; it translates pad notes into a key table rather than using `IPadGrid`. `src/main/java/de/mossgrabers/controller/akai/mpd32/controller/MPD32ControlSurface.java:21`, `:82-85`, `:151-161`
 
 ## Connected to
 

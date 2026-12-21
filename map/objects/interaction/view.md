@@ -3,9 +3,9 @@ type: object
 cluster: interaction
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java
 title: View
 description: Feature group that implements pad/keyboard/display behavior, registered under a Views ID and driven by the active surface.
@@ -26,7 +26,7 @@ Only pad/grid-based controllers need view behavior, and each view maps notes/but
 - `onActivate()` updates the note mapping; `updateControlSurface()` refreshes controls; `drawGrid()` redraws pads. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java:60-63`, `:84-92`
 - Views are registered through `ViewManager.register`, which deactivates them initially; selection/activation is governed by [feature-group](feature-group.md). `src/main/java/de/mossgrabers/framework/featuregroup/ViewManager.java:34-40`
 - Surface dispatch: grid notes go to the active view's `onGridNote`/`onGridNoteLongPress`; update calls active view's `updateControlSurface` and `drawGrid`. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:1104-1113`, `:1119-1124`, `:1130-1135`
-- MPD32 registers no views: it does not override `createViews`, so the base no-op applies and pad note mappings are handled by key translation instead. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:360-363`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:100-111`
+- MPD32 registers no views: it does not override `createViews`, so the base no-op applies and pad note mappings are handled by key translation instead. `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:360-363`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:103-115`
 
 ## Connected to
 

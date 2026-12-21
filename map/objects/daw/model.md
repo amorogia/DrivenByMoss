@@ -3,9 +3,9 @@ type: object
 cluster: daw
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
-commit: bd60914
+commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/daw/IModel.java
 title: Model
 description: DAW facade exposed to controllers, with abstract accessors and a Bitwig-backed ModelImpl constructed from ModelSetup and DataSetup.
@@ -28,7 +28,7 @@ Controller logic must be independent of Bitwig's API and work against stable int
 - `ModelSetup` defaults: 8 tracks, 8 scenes, 8 sends, 8 devices in bank, 8 parameter pages, 8 params, 16 drum pad layers, flat track list, plus flags for extra devices/columns. `src/main/java/de/mossgrabers/framework/daw/ModelSetup.java:18`, `:20-47`
 - `DataSetup` carries `IHost`, `IValueChanger`, `ColorManager`, `ITransport` and related accessors. `src/main/java/de/mossgrabers/framework/daw/DataSetup.java:16`, `:32`, `:45`, `:56`, `:67`, `:78-89`
 - `ISetupFactory` declares model and MIDI access creation; `BitwigSetupFactory.createModel` constructs `DataSetup(new HostImpl(host), ...)` and `ModelImpl`, while `createMidiAccess` returns `MidiDeviceImpl`. `src/main/java/de/mossgrabers/framework/controller/ISetupFactory.java:24`, `:36`, `:44`; `src/main/java/de/mossgrabers/bitwig/framework/BitwigSetupFactory.java:32`, `:52-56`, `:61-64`
-- MPD32 declares a flat full track list with 8 tracks, 5 sends, 8 params, 8 param pages and 16 drum pad layers, then calls `factory.createModel`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:84-95`
+- MPD32 declares a flat full track list with 8 tracks, 5 sends, 8 params, 8 param pages and 16 drum pad layers, then calls `factory.createModel`. `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:87-98`
 
 ## Connected to
 

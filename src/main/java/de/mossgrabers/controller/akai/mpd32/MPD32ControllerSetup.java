@@ -4,6 +4,8 @@
 
 package de.mossgrabers.controller.akai.mpd32;
 
+import java.util.Optional;
+
 import de.mossgrabers.controller.akai.mpd32.command.trigger.MPD32PlayCommand;
 import de.mossgrabers.controller.akai.mpd32.command.trigger.MPD32RecordCommand;
 import de.mossgrabers.controller.akai.mpd32.command.trigger.MPD32StopCommand;
@@ -23,6 +25,7 @@ import de.mossgrabers.framework.controller.valuechanger.TwosComplementValueChang
 import de.mossgrabers.framework.daw.IHost;
 import de.mossgrabers.framework.daw.ModelSetup;
 import de.mossgrabers.framework.daw.constants.Resolution;
+import de.mossgrabers.framework.daw.data.IChannel;
 import de.mossgrabers.framework.daw.data.bank.IDrumPadBank;
 import de.mossgrabers.framework.daw.data.bank.IParameterBank;
 import de.mossgrabers.framework.daw.midi.IMidiAccess;
@@ -108,6 +111,7 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
 
         // Map pad bank A (notes 48-63) to C1-D#2 (notes 36-51), all other notes are unchanged
         surface.updatePadNoteMapping ();
+        surface.setNoteOnHandler (this::handlePadTrigger);
     }
 
 
@@ -121,7 +125,11 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
         this.createNoteRepeatObservers (this.configuration, this.getSurface ());
 
         // Switch the pad mapping when the selected device changes
-        this.model.getCursorDevice ().addHasDrumPadsObserver (hasDrumPads -> this.host.scheduleTask (this::updatePadMapping, 100));
+        this.model.getCursorDevice ().addHasDrumPadsObserver (hasDrumPads -> this.host.scheduleTask (() -> {
+            this.updatePadMapping ();
+            this.updateFaderBindings ();
+        }, 100));
+        this.model.getCursorDevice ().getDrumPadBank ().addSelectionObserver ((index, isSelected) -> this.host.scheduleTask (this::updateFaderBindings, 100));
         this.updatePadMapping ();
     }
 
@@ -244,9 +252,10 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
     @Override
     protected void registerContinuousCommands ()
     {
-        // There are no modes, therefore everything is hard wired: slider 1 controls the volume
-        // and slider 2 the panorama of the selected track, sliders 3-7 the send levels 1-5 of the
-        // selected track, slider 8 the master volume when Shift is pressed
+        // There are no modes, therefore everything is hard wired: sliders 1-7 control volume, pan
+        // and sends 1-5 of the selected track, or of the selected drum pad when a drum machine is
+        // selected (with Shift they always control the selected track), slider 8 the master
+        // volume when Shift is pressed
         final IParameterBank parameterBank = this.model.getCursorDevice ().getParameterBank ();
 
         for (int i = 0; i < MPD32ControlSurface.NUM_KNOBS; i++)
@@ -256,13 +265,13 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
             final ContinuousCommand command = isLast ? this::handleLastSlider : null;
             final IHwAbsoluteKnob knob = this.addAbsoluteKnob (continuousID, "Knob " + (i + 1), command, BindType.CC, MIDI_CHANNEL, MPD32ControlSurface.KNOB_1_CC + i);
             knob.setIndexInGroup (i);
-            if (i == 0)
-                knob.bind (this.model.getCursorTrack ().getVolumeParameter ());
-            else if (i == 1)
-                knob.bind (this.model.getCursorTrack ().getPanParameter ());
-            else if (i >= 2 && i <= 6)
-                knob.bind (this.model.getCursorTrack ().getSendBank ().getItem (i - 2));
         }
+
+        this.updateFaderBindings ();
+
+        // Re-bind sliders 1-7 when Shift is released/pressed
+        this.getSurface ().getButton (ButtonID.SHIFT).addEventHandler (ButtonEvent.DOWN, event -> this.updateFaderBindings ());
+        this.getSurface ().getButton (ButtonID.SHIFT).addEventHandler (ButtonEvent.UP, event -> this.updateFaderBindings ());
 
         // The rotary knobs control the parameters 1-8 of the selected device
         for (int i = 0; i < MPD32ControlSurface.NUM_ROTARY_KNOBS; i++)
@@ -272,6 +281,49 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
             knob.setIndexInGroup (i);
             knob.bind (parameterBank.getItem (i));
         }
+    }
+
+
+    /**
+     * Bind sliders 1-7 to volume, pan and sends 1-5 of the channel returned by
+     * {@link #getFaderTargetChannel()}. Does nothing for controls that have not been registered yet.
+     */
+    private void updateFaderBindings ()
+    {
+        final MPD32ControlSurface surface = this.getSurface ();
+        final IChannel channel = this.getFaderTargetChannel ();
+
+        for (int i = 0; i < MPD32ControlSurface.NUM_KNOBS - 1; i++)
+        {
+            if (!(surface.getContinuous (ContinuousID.get (ContinuousID.KNOB1, i)) instanceof final IHwAbsoluteKnob knob))
+                continue;
+
+            if (i == 0)
+                knob.bind (channel.getVolumeParameter ());
+            else if (i == 1)
+                knob.bind (channel.getPanParameter ());
+            else
+                knob.bind (channel.getSendBank ().getItem (i - 2));
+        }
+    }
+
+
+    /**
+     * Get the channel controlled by sliders 1-7: the selected drum pad when a drum machine is
+     * selected and Shift is not held, otherwise the selected track.
+     *
+     * @return The target channel
+     */
+    private IChannel getFaderTargetChannel ()
+    {
+        if (!this.getSurface ().isShiftPressed () && this.model.getCursorDevice ().hasDrumPads ())
+        {
+            final Optional<? extends IChannel> selectedPad = this.model.getCursorDevice ().getDrumPadBank ().getSelectedItem ();
+            if (selectedPad.isPresent ())
+                return selectedPad.get ();
+        }
+
+        return this.model.getCursorTrack ();
     }
 
 
@@ -314,5 +366,25 @@ public class MPD32ControllerSetup extends AbstractControllerSetup<MPD32ControlSu
         for (int i = 0; i < MPD32ControlSurface.NUM_ROTARY_KNOBS; i++)
             surface.getContinuous (ContinuousID.get (ContinuousID.DEVICE_KNOB1, i)).setBounds (padding + (padding + width) * i, 110, width, width);
         surface.getButton (ButtonID.SHIFT).setBounds (padding + (padding + width) * (MPD32ControlSurface.NUM_BUTTONS - 1), 60, width, 30);
+    }
+
+
+    /**
+     * Select the triggered drum pad so sliders 1-7 control it. Only pads inside the current drum
+     * window are selected.
+     *
+     * @param translatedNote The translated note number of the triggered pad
+     */
+    private void handlePadTrigger (final int translatedNote)
+    {
+        if (!this.model.getCursorDevice ().hasDrumPads ())
+            return;
+
+        final int index = translatedNote - this.getSurface ().getDrumOffset ();
+        if (index < 0 || index >= MPD32ControlSurface.NUM_PADS)
+            return;
+
+        this.model.getCursorDevice ().getDrumPadBank ().getItem (index).select ();
+        this.host.scheduleTask (this::updateFaderBindings, 100);
     }
 }

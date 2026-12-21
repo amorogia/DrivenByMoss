@@ -3,7 +3,7 @@ type: object
 cluster: interaction
 universe: live
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
 commit: 1e856ba
 entity: src/main/java/de/mossgrabers/framework/featuregroup/AbstractMode.java
@@ -25,7 +25,7 @@ A controller can expose the same physical knobs/faders for different targets (tr
 - `AbstractMode<S, C>` extends `AbstractFeatureGroup` and implements `IMode`; `onActivate` and `onDeactivate` are the mode lifecycle hooks. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractMode.java:22`, `:56-59`, `:64-67`
 - `ModeManager` extends `FeatureGroupManager<Modes, IMode>` with no extra policy; activation rules come from [feature-group](feature-group.md). `src/main/java/de/mossgrabers/framework/featuregroup/ModeManager.java:15`
 - Controllers register modes by overriding `AbstractControllerSetup.createModes` (base is a no-op). `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:147`, `:351-354`
-- MPD32 has no modes: its setup does not override `createModes` and its commands are hard-wired ("There are no modes, therefore everything is hard wired"). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:245-265`
+- MPD32 has no modes: its setup does not override `createModes` and its commands are hard-wired ("There are no modes, therefore everything is hard wired"). `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:253-274`
 
 ## Connected to
 

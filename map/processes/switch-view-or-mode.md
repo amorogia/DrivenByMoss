@@ -1,7 +1,7 @@
 ---
 type: process
 status: verified
-verified: 2026-12-20
+verified: 2026-12-21
 branch: feat/mpd32
 commit: 1e856ba
 title: Switch view or mode
@@ -30,7 +30,7 @@ Views and modes share switching behavior but have different roles. Centralizing 
 4. `setTemporary` deactivates current group, sets `temporaryID`, and activates it without changing `activeID`; `restore` returns to the stored active/previous group. `src/main/java/de/mossgrabers/framework/featuregroup/FeatureGroupManager.java:164-189`, `:326-373`
 5. The new view's `onActivate` updates note mapping (`AbstractView`); a mode runs its own `onActivate` hook. `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java:60-63`; `src/main/java/de/mossgrabers/framework/featuregroup/AbstractMode.java:56-59`
 6. Surface refresh reads the active view: `updateViewControls` calls `updateControlSurface` and `updateGrid` calls `drawGrid`; grid input goes to the active view. `src/main/java/de/mossgrabers/framework/controller/AbstractControlSurface.java:1119-1135`, `:1104-1113`; `src/main/java/de/mossgrabers/framework/featuregroup/AbstractView.java:84-92`
-7. MPD32 does not participate: its setup does not override `createViews`/`createModes` (both base no-ops) and it has no modes ("hard wired"). `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:351-363`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:245-265`
+7. MPD32 does not participate: its setup does not override `createViews`/`createModes` (both base no-ops) and it has no modes ("hard wired"). `src/main/java/de/mossgrabers/framework/controller/AbstractControllerSetup.java:351-363`; `src/main/java/de/mossgrabers/controller/akai/mpd32/MPD32ControllerSetup.java:253-274`
 
 ## If you change this
 
